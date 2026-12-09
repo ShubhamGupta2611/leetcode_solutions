@@ -2,16 +2,16 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
         int k=nums.size()/2;
-        map<int,int> ans;
-        for (int i:nums){
-            ans[i]++;
+        int f=0,ans;
+        for(int i=0;i<nums.size();i++){
+            if(f==0)
+                ans=nums[i];
+            if(ans!=nums[i])
+                f--;
+            else
+                f++;
         }
-        for(auto it:ans){
-            if(it.second>k){
-                return it.first;
-            }
-        }
-        return -1;
+        return ans;
     }
 };
 
