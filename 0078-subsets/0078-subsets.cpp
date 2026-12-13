@@ -4,7 +4,6 @@ public:
 
         if(i==n){            
         ans.push_back(p);
-        //p.clear();
         return;
         }
         p.push_back(nums[i]);
